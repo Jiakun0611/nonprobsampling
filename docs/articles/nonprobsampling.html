@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">nonprobsampling</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -145,7 +145,9 @@ scales across datasets. Categorical variables must have identical levels
 in the same order and use the same contrast coding across samples. When
 treatment contrasts are used, the reference category must also be the
 same. Complete any harmonization before creating survey design objects.
-The package does not check contrast coding.</p>
+The package checks factor levels and compares the observed categories
+when a variable is stored as character in both samples. Users must
+verify contrast coding separately.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiakun0611/nonprobsampling" class="external-link">nonprobsampling</a></span><span class="op">)</span></span>
 <span></span>
@@ -541,6 +543,12 @@ processed surveys using their overlapping variables in the
 <code>p_formula</code>. This helps preserve information on the
 relationships between overlapping and survey-specific auxiliary
 variables within each reference survey.</p>
+<p>Calibrating a reference survey to totals estimated from earlier
+surveys can induce correlation between the estimated totals. The
+analytic variance estimator omits this cross-survey covariance,
+including when replicate weights are used to estimate the variance
+contribution of an individual reference survey. See Landsman et
+al. (2026), Section 6.3.2.</p>
 <p>The argument <code>sp_order</code> controls the order in which
 reference surveys are processed during cumulative precalibration and
 pseudo-weight estimation. With <code>sp_order = "size"</code> (default),
@@ -564,10 +572,6 @@ reliable or important.</p>
 <span>  precali   <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  control   <span class="op">=</span> <span class="fu"><a href="../reference/pw_solver_control.html">pw_solver_control</a></span><span class="op">(</span>ftol<span class="op">=</span><span class="fl">1e-6</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: [Multi_Calibration] nleqslv returned termcd = 2: the coefficient updates became very small, but the estimating equations are not sufficiently close to zero.</span></span>
-<span><span class="co">#&gt; max|fvec| = 1.132e-06; ftol = 1.000e-06.</span></span>
-<span><span class="co">#&gt; The coefficients and pseudo-weights are returned, but users should decide whether this remaining equation imbalance is acceptable.</span></span>
-<span><span class="co">#&gt; If continuous auxiliary variables differ substantially in scale, consider standardizing them</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit_multi_order_by_size</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Call:</span></span>
@@ -581,7 +585,7 @@ reliable or important.</p>
 <span><span class="co">#&gt; Precalibration summary:</span></span>
 <span><span class="co">#&gt; Non-calibrated sample (largest): sp[[2]]</span></span>
 <span><span class="co">#&gt; Calibrated sample: sp[[1]]</span></span>
-<span><span class="co">#&gt;   Calibration variables: survey weights total, BMINormal, BMIObese, BMIOverweight, agecat2, agecat3, agecat4, comorbidity1, diabetes1, race2, race3, race4</span></span>
+<span><span class="co">#&gt;   Calibration variables: survey weights total, agecat2, agecat3, agecat4, BMINormal, BMIObese, BMIOverweight, comorbidity1, diabetes1, race2, race3, race4</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Reference samples summary:</span></span>
 <span><span class="co">#&gt; Order of samples by size (largest to smallest):</span></span>
@@ -602,13 +606,13 @@ reliable or important.</p>
 <span><span class="co">#&gt; Solver diagnostics:</span></span>
 <span><span class="co">#&gt;   Solver: nleqslv </span></span>
 <span><span class="co">#&gt;   Method: Newton </span></span>
-<span><span class="co">#&gt;   Termination code: 2 </span></span>
-<span><span class="co">#&gt;   Termination reason: Parameter-step tolerance reached</span></span>
-<span><span class="co">#&gt;   Equation tolerance: Not met</span></span>
+<span><span class="co">#&gt;   Termination code: 1 </span></span>
+<span><span class="co">#&gt;   Termination reason: Equation convergence criterion reached</span></span>
+<span><span class="co">#&gt;   Equation tolerance: Met</span></span>
 <span><span class="co">#&gt;   Iterations: 7 </span></span>
-<span><span class="co">#&gt;   Max |estimating equation|: 1.132e-06 </span></span>
+<span><span class="co">#&gt;   Max |estimating equation|: 4.768e-07 </span></span>
 <span><span class="co">#&gt;   Equation tolerance (ftol): 1.000e-06 </span></span>
-<span><span class="co">#&gt;   Message: x-values within tolerance 'xtol' </span></span>
+<span><span class="co">#&gt;   Message: Function criterion near zero </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Participation model coefficients:</span></span>
 <span><span class="co">#&gt;  (Intercept)    agecat2    agecat3    agecat4      race2      race3      race4</span></span>
