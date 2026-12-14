@@ -1,39 +1,25 @@
-## Resubmission
+## Update from 0.1.0 to 0.2.0
 
-* Removed the top-level use of `on.exit()` from `inst/reproduce_sim_paper.R`.
-* Restored user options explicitly at the end of the script using `options(old_options)`, following CRAN's policy for scripts.
-
-The package provides pseudo-weighting methods for finite population inference
-from nonprobability samples using auxiliary information from one or multiple
-probability reference surveys.
+This update adds `coef()` and `confint()` methods, improves solver diagnostics,
+and fixes cumulative precalibration, variance calculations, and handling of
+categorical inputs.
 
 ## Test environments
 
-* Local: Windows 10, R 4.4.2
-* win-builder: R-devel and R-release
-  (devtools::check_win_devel(), devtools::check_win_release())
-* R-hub: Linux, macOS arm64, and Windows with R-devel
+* Local: Windows 10, R 4.6.2
+* Win-builder: Windows Server 2022, R-devel (2026-11-13 r90888)
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+Both checks used the same source tarball.
 
-On win-builder R-release, the note is from CRAN incoming feasibility and is
-expected for this resubmission.
+* Local `R CMD check --as-cran`: 0 errors, 0 warnings, 0 notes.
+* Win-builder R-devel: 0 errors, 0 warnings, 1 note.
 
-The possibly misspelled words reported in DESCRIPTION are intentional:
-CLW is a method abbreviation; Valliant is an author surname; et al. is a
-standard citation abbreviation; nonprobability, Nonprobability,
-and precalibration are technical or standard terms used in the
-survey sampling literature.
-
-On win-builder R-devel, the only note is:
-* checking for future file timestamps ... NOTE
-  unable to verify current time
-
-This appears to be caused by the check environment being unable to verify the
-current time, rather than by future-dated files in the package source.
+The Win-builder incoming check timed out while connecting to the GNU GPL
+license URL in the README (https://www.gnu.org/licenses/gpl-3.0). A subsequent
+local check of that exact URL using `curl -I -L` returned HTTP 200.
 
 ## Downstream dependencies
 
-This is a new package, so there are no downstream dependencies.
+The CRAN package page lists no reverse dependencies for version 0.1.0.
